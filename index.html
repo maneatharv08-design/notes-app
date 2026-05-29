@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlassNotes - Premium Note-Taking App</title>
+  
+  <!-- Google Fonts: Outfit (headings/UI) & Inter (body text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- Animate.css for entrance/exit animations -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Decorative Blurs -->
+  <div class="bg-blur blur-1"></div>
+  <div class="bg-blur blur-2"></div>
+  <div class="bg-blur blur-3"></div>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-feather-pointed"></i>
+        </div>
+        <span class="brand-name">GlassNotes</span>
+      </div>
+
+      <div class="search-bar-container">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="search-input" placeholder="Search your notes..." autocomplete="off">
+        <button id="search-clear-btn" class="search-clear" style="display: none;">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="icon-btn theme-toggle" title="Toggle Light/Dark Theme">
+          <i class="fa-solid fa-moon theme-icon-dark"></i>
+          <i class="fa-solid fa-sun theme-icon-light" style="display: none;"></i>
+        </button>
+        <div class="notes-count-badge" id="global-note-count" title="Total notes">
+          <span class="count-num">0</span>
+          <span class="count-lbl">notes</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-content">
+    
+    <!-- Category Filter Bar -->
+    <section class="category-section">
+      <div class="category-wrapper">
+        <div class="category-list" id="category-filter-list">
+          <!-- Populated by JavaScript -->
+          <button class="category-chip active" data-category="All">
+            <i class="fa-solid fa-border-all"></i> All
+          </button>
+          <button class="category-chip" data-category="Personal">
+            <i class="fa-solid fa-user"></i> Personal
+          </button>
+          <button class="category-chip" data-category="Work">
+            <i class="fa-solid fa-briefcase"></i> Work
+          </button>
+          <button class="category-chip" data-category="Ideas">
+            <i class="fa-solid fa-lightbulb"></i> Ideas
+          </button>
+          <button class="category-chip" data-category="Todo">
+            <i class="fa-solid fa-list-check"></i> Todos
+          </button>
+          <button class="category-chip" data-category="Study">
+            <i class="fa-solid fa-graduation-cap"></i> Study
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notes Section -->
+    <section class="notes-section">
+      
+      <!-- Pinned Notes Sub-Section -->
+      <div class="notes-group-container" id="pinned-section" style="display: none;">
+        <h2 class="section-title">
+          <i class="fa-solid fa-thumbtack text-primary"></i> Pinned Notes
+        </h2>
+        <div class="notes-grid" id="pinned-notes-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- General/All Notes Sub-Section -->
+      <div class="notes-group-container">
+        <h2 class="section-title" id="notes-grid-title">
+          <i class="fa-solid fa-note-sticky text-secondary"></i> All Notes
+        </h2>
+        
+        <!-- Empty State Container -->
+        <div class="empty-state-container" id="empty-state" style="display: flex;">
+          <div class="empty-illustration">
+            <!-- Modern Minimal SVG Illustration -->
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <path class="illustration-bg" d="M 40 20 L 140 20 L 170 50 L 170 170 C 170 175, 165 180, 160 180 L 40 180 C 35 180, 30 175, 30 170 L 30 30 C 30 25, 35 20, 40 20 Z" />
+              <path class="illustration-fold" d="M 140 20 L 140 50 L 170 50 Z" />
+              <line class="illustration-line line-1" x1="50" y1="70" x2="130" y2="70" />
+              <line class="illustration-line line-2" x1="50" y1="100" x2="150" y2="100" />
+              <line class="illustration-line line-3" x1="50" y1="130" x2="110" y2="130" />
+              <circle class="illustration-accent" cx="150" cy="140" r="18" />
+              <path class="illustration-pencil" d="M 135 155 L 165 125 L 170 130 L 140 160 Z" />
+              <path class="illustration-pencil-tip" d="M 135 155 L 132 158 L 135 160 L 140 160 Z" />
+            </svg>
+          </div>
+          <h3 class="empty-title">Your thoughts are waiting...</h3>
+          <p class="empty-description">Create your first note! Click the floating button at the bottom-right corner to capture ideas, build lists, or store knowledge.</p>
+          <button id="empty-add-btn" class="btn btn-primary animate__animated animate__pulse animate__infinite">
+            <i class="fa-solid fa-plus"></i> Write Your First Note
+          </button>
+        </div>
+
+        <div class="notes-grid" id="all-notes-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Floating Add Note Button -->
+  <button id="fab-add-btn" class="fab-btn" title="Add New Note">
+    <i class="fa-solid fa-plus"></i>
+  </button>
+
+  <!-- Add/Edit Note Modal Overlay -->
+  <div class="modal-overlay" id="note-modal" style="display: none;">
+    <div class="modal-card animate__animated animate__zoomIn animate__fast">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-heading-title">
+          <i class="fa-solid fa-pen-to-square"></i> New Note
+        </h3>
+        <button id="modal-close-btn" class="modal-close" title="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="note-form" onsubmit="return false;">
+        <div class="form-group">
+          <label for="note-title-input">Title</label>
+          <input type="text" id="note-title-input" placeholder="Title your note..." maxlength="60" required>
+        </div>
+
+        <div class="form-group">
+          <label for="note-content-input">Content</label>
+          <textarea id="note-content-input" placeholder="Start writing something amazing..." rows="6" maxlength="500" required></textarea>
+          <div class="textarea-footer">
+            <span class="char-counter" id="char-counter-text">0 / 500 characters</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group half-width">
+            <label for="note-category-select">Category</label>
+            <div class="custom-select-wrapper">
+              <select id="note-category-select">
+                <option value="Personal">Personal</option>
+                <option value="Work">Work</option>
+                <option value="Ideas">Ideas</option>
+                <option value="Todo">Todo</option>
+                <option value="Study">Study</option>
+              </select>
+              <i class="fa-solid fa-chevron-down select-chevron"></i>
+            </div>
+          </div>
+
+          <div class="form-group half-width align-center pin-group-container">
+            <label class="checkbox-container">
+              <input type="checkbox" id="note-pin-input">
+              <span class="checkbox-checkmark"></span>
+              <span class="checkbox-label"><i class="fa-solid fa-thumbtack"></i> Pin this note</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Choose Color Theme</label>
+          <div class="color-picker-container" id="color-picker-list">
+            <!-- Populated via CSS variables, JS highlights active one -->
+            <button type="button" class="color-dot active" data-color="theme-default" style="background-color: var(--card-bg-default);" title="Glass Classic"></button>
+            <button type="button" class="color-dot" data-color="theme-blue" style="background-color: var(--card-bg-blue);" title="Soft Blue"></button>
+            <button type="button" class="color-dot" data-color="theme-green" style="background-color: var(--card-bg-green);" title="Soft Green"></button>
+            <button type="button" class="color-dot" data-color="theme-yellow" style="background-color: var(--card-bg-yellow);" title="Soft Amber"></button>
+            <button type="button" class="color-dot" data-color="theme-red" style="background-color: var(--card-bg-red);" title="Soft Crimson"></button>
+            <button type="button" class="color-dot" data-color="theme-purple" style="background-color: var(--card-bg-purple);" title="Soft Lavender"></button>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="modal-cancel-btn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="modal-save-btn" class="btn btn-primary">Save Note</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
